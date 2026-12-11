@@ -1,0 +1,22 @@
+Total Tickets = COUNTROWS(Tickets)
+
+Resolved Tickets =
+CALCULATE(COUNTROWS(Tickets), Tickets[Ticket_Status] = "Resolved")
+
+Pending Tickets =
+CALCULATE(COUNTROWS(Tickets), Tickets[Ticket_Status] = "Pending")
+
+SLA Met =
+CALCULATE(COUNTROWS(Tickets), Tickets[SLA_Status] = "Met")
+
+SLA Breached =
+CALCULATE(COUNTROWS(Tickets), Tickets[SLA_Status] = "Breached")
+
+SLA Compliance % =
+DIVIDE([SLA Met], [SLA Met] + [SLA Breached], 0)
+
+Resolution Rate % =
+DIVIDE([Resolved Tickets], [Total Tickets], 0)
+
+Average Resolution Hours =
+AVERAGE(Tickets[Resolution_Hours])
